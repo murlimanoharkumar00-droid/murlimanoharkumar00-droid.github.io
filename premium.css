@@ -110,3 +110,21 @@ h1 .period .tg-char{-webkit-text-fill-color:var(--ink);background:none}
   .project{padding:8px}
   h1{font-size:clamp(52px,15.4vw,122px)}
 }
+
+/* Experience */
+.eyebrow .years{color:var(--muted)}
+.experience{padding:65px 5% 85px;border-top:1px solid var(--line)}
+.timeline-list{list-style:none;margin:8px 0 0;padding:0 0 0 28px;position:relative;max-width:980px}
+.timeline-list:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent),var(--line) 70%)}
+.job{position:relative;padding:4px 0 38px}
+.job:last-child{padding-bottom:0}
+.job:before{content:"";position:absolute;left:-28px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(212,244,98,.12)}
+.job-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.job h3{font-size:24px;font-weight:500;letter-spacing:-.02em;margin:0}
+.job-co{color:var(--accent);font-size:16px}
+.job p{color:var(--muted);margin:10px 0 0;max-width:68ch}
+.job-link{display:inline-block;margin-top:12px;font-size:14px;border-bottom:1px solid #5d6550;padding-bottom:3px;transition:color .25s,border-color .25s}
+.job-link:hover{color:var(--accent);border-color:var(--accent)}
+@media(max-width:760px){.experience{padding:45px 6%}.eyebrow .years{order:3;width:100%}.job h3{font-size:21px}}
+@media(max-width:520px){nav{gap:14px;font-size:13px}nav a:last-child span{margin-left:4px}header.is-floating{padding:10px 14px}}
+@media(max-width:380px){nav a[href="#experience"]{display:none}}

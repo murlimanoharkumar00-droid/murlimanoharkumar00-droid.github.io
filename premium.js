@@ -85,7 +85,14 @@
     if (reduce) return;
     let i = 0;
     [...h.childNodes].forEach(n => {
-      if (n.nodeType !== 3) { if (n.nodeType === 1 && n.tagName !== 'BR') { n.classList.add('word'); n.style.setProperty('--i', i++); } return; }
+      if (n.nodeType !== 3) {
+        if (n.nodeType === 1 && n.tagName !== 'BR') {
+          const prev = n.previousSibling;  // keep a trailing full stop glued to its word
+          if (n.classList.contains('period') && prev && prev.nodeType === 1 && prev.classList.contains('word')) { prev.append(n); return; }
+          n.classList.add('word'); n.style.setProperty('--i', i++);
+        }
+        return;
+      }
       const frag = document.createDocumentFragment();
       n.textContent.split(/(\s+)/).forEach(w => {
         if (!w) return;
@@ -98,7 +105,7 @@
   });
 
   // Scroll reveal for blocks and cards (staggered in rows)
-  const targets = [...document.querySelectorAll('.section-heading, .project, .about-copy > *, .contact-heading, .contact-bottom, .words')];
+  const targets = [...document.querySelectorAll('.section-heading, .project, .job, .about-copy > *, .contact-heading, .contact-bottom, .words')];
   if (!reduce && 'IntersectionObserver' in window) {
     document.querySelectorAll('.projects .project').forEach((p, i) => p.style.setProperty('--rd', (i % 2) * 0.12 + 's'));
     targets.forEach(t => { if (!t.classList.contains('words')) t.classList.add('reveal'); });
