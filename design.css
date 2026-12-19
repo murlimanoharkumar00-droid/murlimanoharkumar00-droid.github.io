@@ -1,0 +1,30 @@
+/* Design section — uses the site's existing variables (--bg, --ink, --muted, --line, --accent) */
+.design { border-top: 1px solid var(--line); }
+.design-projects { display: grid; gap: 64px; }
+.design-project { display: grid; gap: 12px; }
+.design-project button { all: unset; cursor: zoom-in; display: block; overflow: hidden; }
+.design-project button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.design-project img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s ease; }
+.design-project button:hover img { transform: scale(1.03); }
+.design-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.design-desc { margin: 8px 0 0; max-width: 60ch; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.design-project .project-caption { margin-top: 8px; }
+@media (max-width: 900px) { .design-thumbs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .design-thumbs { grid-template-columns: 1fr; } }
+
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(10, 11, 9, .94); padding: 56px 72px; }
+.lightbox[hidden] { display: none; }
+.lb-img { max-width: 100%; max-height: calc(100vh - 112px); object-fit: contain; }
+.lightbox button { all: unset; position: absolute; cursor: pointer; color: var(--ink); font-size: 40px; line-height: 1; padding: 12px; }
+.lightbox button:hover, .lightbox button:focus-visible { color: var(--accent); }
+.lb-close { top: 12px; right: 20px; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.lb-count { position: absolute; bottom: 16px; left: 0; right: 0; margin: 0; text-align: center; color: var(--muted); font-size: 12px; letter-spacing: 1px; }
+@media (max-width: 560px) { .lightbox { padding: 56px 12px; } .lb-prev, .lb-next { top: auto; bottom: 4px; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .design-project img { transition: none; } }
+
+/* Software logos in "My creative toolkit" */
+.toolkit li.has-logo { display: inline-flex; align-items: center; }
+.tool-logo { width: 18px; height: 18px; margin-right: 8px; flex: none; }
