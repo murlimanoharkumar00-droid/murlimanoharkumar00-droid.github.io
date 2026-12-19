@@ -26,8 +26,8 @@ nav a:hover:after{transform:scaleX(1);transform-origin:left}
 .hero-beams .base{stroke:url(#beamBase);stroke-opacity:.5}
 .hero-beams .beam{stroke:var(--accent);stroke-width:1;stroke-linecap:round;stroke-dasharray:70 1400;stroke-dashoffset:1470;opacity:0;animation:beamRun var(--d,9s) linear var(--delay,0s) infinite}
 @keyframes beamRun{0%{stroke-dashoffset:1470;opacity:0}8%{opacity:.95}85%{opacity:.8}100%{stroke-dashoffset:0;opacity:0}}
-.hero-spot{position:absolute;width:780px;height:780px;left:var(--sx,70%);top:var(--sy,20%);transform:translate(-50%,-50%);
-  background:radial-gradient(circle,rgba(212,244,98,.16),rgba(212,244,98,.05) 35%,transparent 65%);transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1)}
+.hero-spot{position:absolute;width:780px;height:780px;left:0;top:0;transform:translate(calc(var(--sxp,1000px) - 50%),calc(var(--syp,180px) - 50%));will-change:transform;
+  background:radial-gradient(circle,rgba(212,244,98,.16),rgba(212,244,98,.05) 35%,transparent 65%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .hero-lamp{position:absolute;top:-30%;left:-10%;width:70%;height:90%;background:conic-gradient(from 200deg at 30% 20%,transparent 0deg,rgba(212,244,98,.10) 40deg,transparent 90deg);filter:blur(30px);animation:lamp 12s ease-in-out infinite alternate}
 @keyframes lamp{to{transform:translateX(18%) rotate(6deg)}}
 
@@ -36,12 +36,12 @@ nav a:hover:after{transform:scaleX(1);transform-origin:left}
 @keyframes tgIn{to{opacity:1;filter:blur(0);transform:none}}
 /* lime surname gets a slow light sweep; each letter carries its own slice of the gradient */
 h1>span:not(.tg-word){--sheen:linear-gradient(100deg,var(--accent) 40%,#f6ffd6 50%,var(--accent) 60%)}
-h1>span:not(.tg-word)>.tg-word>.tg-char{background:var(--sheen);background-size:900% 100%;background-attachment:scroll;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:tgIn .9s cubic-bezier(.2,.8,.2,1) forwards,sheen 7s ease-in-out infinite;animation-delay:calc(var(--i)*45ms + 120ms),calc(2.2s + var(--i)*60ms)}
+h1>span:not(.tg-word)>.tg-word>.tg-char{background:var(--sheen);background-size:900% 100%;background-attachment:scroll;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:tgIn .9s cubic-bezier(.2,.8,.2,1) forwards,sheen 2.4s ease-in-out 1 forwards;animation-delay:calc(var(--i)*45ms + 120ms),calc(2.2s + var(--i)*60ms)}
 h1>.tg-word{color:var(--ink)}
 h1>span:not(.tg-word){white-space:nowrap}
 .tg-word{display:inline-block;white-space:nowrap}
 h1 .period .tg-char{-webkit-text-fill-color:var(--ink);background:none}
-@keyframes sheen{0%,60%{background-position:100% 0}100%{background-position:-100% 0}}
+@keyframes sheen{0%{background-position:100% 0}100%{background-position:-100% 0}}
 .availability:before{box-shadow:0 0 0 0 rgba(212,244,98,.6);animation:ping 2.2s ease-out infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px rgba(212,244,98,0)}100%{box-shadow:0 0 0 0 rgba(212,244,98,0)}}
 .profile-photo{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;box-shadow:0 0 0 1px var(--line)}
@@ -53,7 +53,8 @@ h1 .period .tg-char{-webkit-text-fill-color:var(--ink);background:none}
 .marquee-track{display:flex;width:max-content;gap:0;animation:marquee 38s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee-track span{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,46px);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;padding:0 28px;color:var(--ink)}
-.marquee-track span:nth-child(odd){color:transparent;-webkit-text-stroke:1px rgba(241,240,233,.45)}
+.marquee-track span:nth-child(odd){color:rgba(241,240,233,.38)}
+.marquee-track{will-change:transform;backface-visibility:hidden}
 .marquee-track i{align-self:center;color:var(--accent);font-style:normal;font-size:22px}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
@@ -66,21 +67,21 @@ h1 .period .tg-char{-webkit-text-fill-color:var(--ink);background:none}
 
 /* Card spotlight + glowing border on projects */
 .project{position:relative;border-radius:14px;padding:10px;background:rgba(241,240,233,.02);border:1px solid rgba(241,240,233,.06);transition:border-color .4s,background .4s}
-.project:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .4s;
+.video-project:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .4s;
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(212,244,98,.9),transparent 45%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.project:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(212,244,98,.07),transparent 40%)}
+.video-project:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(212,244,98,.07),transparent 40%)}
 .project:hover{border-color:rgba(241,240,233,.12);background:rgba(241,240,233,.035)}
-.project:hover:before,.project:hover:after{opacity:1}
+.video-project:hover:before,.video-project:hover:after{opacity:1}
 .video-frame{border-radius:9px;overflow:hidden;position:relative;z-index:1}
 .project-caption{position:relative;z-index:1;padding:4px 4px 2px}
 .video-project .project-caption a{transition:color .25s,border-color .25s}
 .video-project .project-caption a:hover{border-color:var(--accent)}
 .project-number{font-variant-numeric:tabular-nums}
 
-/* Design: 3D card */
-.design-project{perspective:1400px}
-.design-cover{transform-style:preserve-3d;transition:transform .2s ease-out;border-radius:10px}
+/* Design: no 3D tilt or pointer glow here (they repainted the large images and caption text) */
+.design-cover{border-radius:10px}
+.design-project img{backface-visibility:hidden;transform:translateZ(0)}
 .design-cover img{border-radius:10px}
 .design-thumbs button{border-radius:8px}
 .design-thumbs img{border-radius:8px}
@@ -93,8 +94,8 @@ h1 .period .tg-char{-webkit-text-fill-color:var(--ink);background:none}
 .contact{position:relative;overflow:hidden;isolation:isolate}
 .contact:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(24,32,13,.16) 1px,transparent 1.4px);background-size:22px 22px;
   -webkit-mask-image:radial-gradient(ellipse 60% 80% at 80% 50%,#000,transparent 70%);mask-image:radial-gradient(ellipse 60% 80% at 80% 50%,#000,transparent 70%)}
-.contact:after{content:"";position:absolute;inset:-50% auto -50% -30%;width:30%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:sweep 6s ease-in-out infinite}
-@keyframes sweep{0%,55%{left:-30%}100%{left:130%}}
+.contact:after{content:"";position:absolute;top:-50%;bottom:-50%;left:0;width:30%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-110%) skewX(-18deg);will-change:transform;animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%,55%{transform:translateX(-110%) skewX(-18deg)}100%{transform:translateX(450%) skewX(-18deg)}}
 .contact-arrow{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s;will-change:transform}
 
 /* Reduced motion: keep the look, drop the movement */
@@ -128,3 +129,4 @@ h1 .period .tg-char{-webkit-text-fill-color:var(--ink);background:none}
 @media(max-width:760px){.experience{padding:45px 6%}.eyebrow .years{order:3;width:100%}.job h3{font-size:21px}}
 @media(max-width:520px){nav{gap:14px;font-size:13px}nav a:last-child span{margin-left:4px}header.is-floating{padding:14.5px 14px}}
 @media(max-width:440px){nav a[href="#experience"]{display:none}}
+.offscreen .marquee-track,.contact.offscreen:after,.offscreen .availability:before{animation-play-state:paused}

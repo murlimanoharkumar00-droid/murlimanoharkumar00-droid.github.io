@@ -42,8 +42,8 @@
       const spot = fx.querySelector('.hero-spot');
       hero.addEventListener('pointermove', e => {
         const r = hero.getBoundingClientRect();
-        spot.style.setProperty('--sx', ((e.clientX - r.left) / r.width * 100) + '%');
-        spot.style.setProperty('--sy', ((e.clientY - r.top) / r.height * 100) + '%');
+        spot.style.setProperty('--sxp', (e.clientX - r.left) + 'px');
+        spot.style.setProperty('--syp', (e.clientY - r.top) + 'px');
       });
     }
   }
@@ -116,8 +116,14 @@
     targets.forEach(t => io.observe(t));
   }
 
+  // Pause decorative loops while they are off-screen
+  if ('IntersectionObserver' in window) {
+    const po = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('offscreen', !e.isIntersecting)));
+    document.querySelectorAll('.marquee, .contact').forEach(el => po.observe(el));
+  }
+
   // Card spotlight: glow follows the pointer around each project card
-  if (fine) document.querySelectorAll('.project').forEach(card => {
+  if (fine) document.querySelectorAll('.video-project').forEach(card => {
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -125,14 +131,6 @@
     });
   });
 
-  // 3D card tilt on the design cover
-  if (fine && !reduce) document.querySelectorAll('.design-cover').forEach(c => {
-    c.addEventListener('pointermove', e => {
-      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      c.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateZ(0)`;
-    });
-    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-  });
 
   // Magnetic contact arrow
   const arrow = document.querySelector('.contact-arrow');
