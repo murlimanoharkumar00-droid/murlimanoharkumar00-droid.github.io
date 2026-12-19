@@ -10,14 +10,14 @@
 
   // Floating navbar: becomes a glass pill after the hero, hides on scroll down, returns on scroll up
   const header = document.querySelector('header');
-  let lastY = scrollY;
+  // header is fixed; reserve its natural height so the page never jumps when it turns into the pill
+  const setHH = () => { const f = header.classList.contains('is-floating'); header.classList.remove('is-floating');
+    document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px'); if (f) header.classList.add('is-floating'); };
+  setHH(); addEventListener('resize', setHH);
   const onScroll = () => {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
     header.classList.toggle('is-floating', y > 120);
-    header.classList.toggle('is-hidden', y > 600 && y > lastY + 4);
-    if (y < lastY - 4 || y < 600) header.classList.remove('is-hidden');
-    lastY = y;
   };
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
@@ -31,12 +31,13 @@
       <stop offset=".07" stop-color="#d4f462" stop-opacity=".35"/><stop offset=".3" stop-color="#d4f462" stop-opacity=".08"/><stop offset="1" stop-color="#d4f462" stop-opacity="0"/></radialGradient></defs>
       <path class="base" d="${BEAMS.join('')}"/>`;
     BEAMS.forEach((d, i) => {
-      if (i % 2) return;
+      if (i % 3) return;
       svg += `<path class="beam" d="${d}" style="--d:${(7 + Math.random() * 7).toFixed(1)}s;--delay:${(Math.random() * 8).toFixed(1)}s"/>`;
     });
     svg += '</svg>';
     fx.innerHTML = '<div class="hero-grid"></div><div class="hero-lamp"></div>' + svg + '<div class="hero-spot"></div>';
     hero.prepend(fx);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => hero.classList.toggle('fx-paused', !e.isIntersecting)).observe(hero);
     if (fine && !reduce) {
       const spot = fx.querySelector('.hero-spot');
       hero.addEventListener('pointermove', e => {
@@ -111,7 +112,7 @@
     targets.forEach(t => { if (!t.classList.contains('words')) t.classList.add('reveal'); });
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), {rootMargin: '0px 0px -8% 0px', threshold: 0.12});
+    }), {rootMargin: '0px 0px 10% 0px', threshold: 0.01});
     targets.forEach(t => io.observe(t));
   }
 
